@@ -1,0 +1,967 @@
+/* =============================================
+   WEB-001-NEON — FMX Evolution Experience
+   Electric Fluir Aesthetic System
+   Isolated hero layer (loaded after styles.css)
+   ============================================= */
+
+:root {
+    --evo-void: #050814;
+    --evo-indigo: #0A0E27;
+    --evo-surface: rgba(8, 13, 34, 0.72);
+    --evo-surface-strong: rgba(7, 11, 28, 0.88);
+    --evo-border: rgba(0, 217, 255, 0.22);
+    --evo-border-subtle: rgba(148, 163, 184, 0.16);
+    --evo-cyan: #00D9FF;
+    --evo-blue: #0066FF;
+    --evo-violet: #8B5CF6;
+    --evo-purple: #6B2DB8;
+    --evo-whatsapp: #25D366;
+    --evo-amber: #FF9500;
+    --evo-text: #F8FAFC;
+    --evo-text-soft: #CBD5E1;
+    --evo-text-muted: #94A3B8;
+    --evo-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --evo-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Use overflow-x: clip instead of hidden so position: sticky works properly */
+html,
+body {
+    overflow-x: clip !important;
+}
+
+/* Override styles.css v2 relative rule so navbar stays fixed cleanly */
+.navbar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: background-color 0.35s var(--evo-ease), border-color 0.35s var(--evo-ease), box-shadow 0.35s var(--evo-ease);
+}
+
+.navbar.navbar--over-hero {
+    background: rgba(5, 8, 20, 0.68);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid rgba(0, 217, 255, 0.16);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.38);
+}
+
+.navbar.navbar--over-hero .logo {
+    color: #F8FAFC;
+}
+
+.navbar.navbar--over-hero .nav-menu a:not(.btn-cta) {
+    color: rgba(241, 245, 249, 0.9);
+}
+
+.navbar.navbar--over-hero .nav-menu a:not(.btn-cta):hover {
+    color: var(--evo-cyan);
+}
+
+.navbar.navbar--over-hero .theme-toggle {
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #F8FAFC;
+}
+
+.navbar.navbar--over-hero .theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--evo-cyan);
+}
+
+.navbar.navbar--over-hero .menu-toggle span {
+    background: #F8FAFC;
+}
+
+/* Keep mobile dropdown readable when over hero */
+@media (max-width: 768px) {
+    .navbar.navbar--over-hero .nav-menu.active {
+        background: rgba(5, 8, 20, 0.96);
+        border-bottom: 1px solid rgba(0, 217, 255, 0.25);
+    }
+}
+
+/* =============================================
+   Hero Root — Desktop 3-Act Scroll Track
+   ============================================= */
+
+.hero.hero-evolution {
+    position: relative;
+    display: block;
+    min-height: 290vh;
+    padding: 0;
+    margin: 0;
+    background: var(--evo-void);
+    color: var(--evo-text);
+    overflow: visible;
+    overflow-x: clip;
+    isolation: isolate;
+}
+
+.hero.hero-evolution::after {
+    display: none;
+}
+
+.hero-evo-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 600px;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+        radial-gradient(circle at 72% 46%, rgba(107, 45, 184, 0.36) 0%, rgba(10, 14, 39, 0.2) 36%, transparent 64%),
+        radial-gradient(circle at 60% 22%, rgba(0, 102, 255, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 18% 82%, rgba(0, 217, 255, 0.14) 0%, transparent 45%),
+        linear-gradient(155deg, #040712 0%, #080E26 48%, #0E0B29 100%);
+}
+
+/* Subtle orthogonal blueprint grid (Electric Fluir) */
+.hero-evo-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 85% 80% at 62% 50%, #000 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 80% at 62% 50%, #000 30%, transparent 100%);
+}
+
+/* Fine film grain overlay */
+.hero-evo-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+
+/* =============================================
+   3D Stage & Lightweight SVG Fallback
+   ============================================= */
+
+.hero-evo-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+}
+
+.hero-evo-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.65s var(--evo-ease);
+}
+
+.hero-evolution.is-webgl-ready .hero-evo-canvas {
+    opacity: 1;
+}
+
+/* Fallback Maxi SVG + Constellation (visible before WebGL & on reduced-motion / ?fallback=1) */
+.hero-evo-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: clamp(2rem, 7vw, 7rem);
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.6s var(--evo-ease);
+}
+
+.hero-evolution.is-webgl-ready .hero-evo-fallback {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hero-evo-fallback-visual {
+    position: relative;
+    width: min(46vw, 560px);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Colab real fallback media (WebM VP9 turntable + AVIF/WebP poster) */
+.hero-evo-fallback-media {
+    position: absolute;
+    inset: 4%;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 50%, rgba(10, 14, 39, 0.92) 0%, rgba(5, 8, 20, 0.98) 78%);
+    border: 1px solid rgba(0, 217, 255, 0.24);
+    box-shadow:
+        0 28px 72px rgba(0, 102, 255, 0.28),
+        0 0 60px rgba(139, 92, 246, 0.24),
+        inset 0 0 36px rgba(0, 217, 255, 0.14);
+    mask-image: radial-gradient(circle at 50% 50%, #000 62%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 62%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
+    z-index: 2;
+}
+
+.hero-evo-fallback-video,
+.hero-evo-fallback-poster,
+.hero-evo-fallback-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-evo-fallback-poster {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.hero-evo-fallback-video {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-evo-fallback-media.is-media-missing {
+    display: none;
+}
+
+.hero-evo-fallback-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 28px 64px rgba(0, 102, 255, 0.38));
+    transition: transform 0.6s var(--evo-ease), filter 0.6s var(--evo-ease);
+    position: relative;
+    z-index: 1;
+}
+
+.hero-evo-fallback-media:not(.is-media-missing) ~ .hero-evo-fallback-svg {
+    opacity: 0;
+}
+
+/* Stage-reactive SVG fallback evolution when WebGL is inactive */
+.hero-evolution[data-stage="1"] .hero-evo-fallback-svg {
+    transform: scale(0.96);
+    filter: drop-shadow(0 24px 56px rgba(37, 211, 102, 0.25)) drop-shadow(0 0 36px rgba(0, 217, 255, 0.22));
+}
+
+.hero-evolution[data-stage="2"] .hero-evo-fallback-svg {
+    transform: scale(1.04);
+    filter: drop-shadow(0 28px 72px rgba(0, 217, 255, 0.45)) drop-shadow(0 0 54px rgba(139, 92, 246, 0.42));
+}
+
+.hero-evolution[data-stage="3"] .hero-evo-fallback-svg {
+    transform: scale(1.0) translateY(-6px);
+    filter: drop-shadow(0 30px 76px rgba(139, 92, 246, 0.5)) drop-shadow(0 0 60px rgba(0, 102, 255, 0.38));
+}
+
+.hero-evo-fallback-badge {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--evo-font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--evo-cyan);
+    background: rgba(5, 8, 20, 0.78);
+    border: 1px solid rgba(0, 217, 255, 0.3);
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* Directional scrim guaranteeing >= 4.5:1 text contrast on left editorial column */
+.hero-evo-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(4, 7, 18, 0.90) 0%,
+            rgba(5, 8, 20, 0.74) 38%,
+            rgba(5, 8, 20, 0.24) 64%,
+            rgba(5, 8, 20, 0.18) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(4, 7, 18, 0.45) 0%,
+            transparent 20%,
+            transparent 82%,
+            rgba(4, 7, 18, 0.78) 100%
+        );
+}
+
+/* =============================================
+   Foreground HUD & Editorial Layout
+   ============================================= */
+
+.hero-evo-ui {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 82px clamp(1.25rem, 3vw, 2.5rem) 12px;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 680px) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+    pointer-events: none;
+}
+
+.hero-evo-copy {
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.hero-evo-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    align-self: flex-start;
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(8, 13, 34, 0.72);
+    border: 1px solid rgba(0, 217, 255, 0.28);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-family: var(--evo-font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--evo-cyan);
+}
+
+.hero-evo-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--evo-whatsapp);
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+    animation: evo-pulse 2.2s infinite;
+    flex-shrink: 0;
+}
+
+@keyframes evo-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.65); }
+    70% { box-shadow: 0 0 0 9px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+.hero-evo-title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(2.05rem, 3.35vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+    margin: 0;
+    max-width: 100%;
+    padding-right: 0.08em;
+    text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.hero-evo-title-accent {
+    display: block;
+    background: linear-gradient(108deg, #00D9FF 0%, #3B82F6 40%, #A855F7 85%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    padding-right: 0.08em;
+}
+
+.hero-evo-subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(0.95rem, 1.12vw, 1.05rem);
+    line-height: 1.54;
+    color: #E2E8F0;
+    max-width: 56ch;
+    margin: 0;
+}
+
+/* Synchronized Act Narrative Card */
+.hero-evo-act-card {
+    position: relative;
+    background: var(--evo-surface);
+    border: 1px solid var(--evo-border);
+    border-left: 3px solid var(--evo-whatsapp);
+    border-radius: 14px;
+    padding: 0.9rem 1.05rem;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: border-color 0.4s var(--evo-ease);
+}
+
+.hero-evo-act-card[data-stage="1"] { border-left-color: var(--evo-whatsapp); }
+.hero-evo-act-card[data-stage="2"] { border-left-color: var(--evo-cyan); }
+.hero-evo-act-card[data-stage="3"] { border-left-color: var(--evo-violet); }
+
+.hero-evo-act-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 0.75rem;
+    margin-bottom: 0.3rem;
+}
+
+.hero-evo-act-code {
+    font-family: var(--evo-font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--evo-cyan);
+    font-weight: 500;
+}
+
+.hero-evo-act-tag {
+    font-family: var(--evo-font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--evo-amber);
+}
+
+.hero-evo-act-title {
+    font-family: var(--font-heading);
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 0.2rem;
+}
+
+.hero-evo-act-desc {
+    font-size: 0.875rem;
+    line-height: 1.48;
+    color: var(--evo-text-soft);
+    margin: 0;
+}
+
+/* CTAs */
+.hero-evo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.btn-evo-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.78rem 1.45rem;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #0066FF 0%, #6B2DB8 100%);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid rgba(0, 217, 255, 0.35);
+    box-shadow: 0 10px 28px rgba(0, 102, 255, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: transform 0.25s var(--evo-ease), box-shadow 0.25s var(--evo-ease);
+    cursor: pointer;
+}
+
+.btn-evo-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(0, 217, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-evo-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.78rem 1.35rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.62);
+    color: #F8FAFC;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: border-color 0.25s var(--evo-ease), background-color 0.25s var(--evo-ease), transform 0.25s var(--evo-ease);
+    cursor: pointer;
+}
+
+.btn-evo-secondary:hover {
+    border-color: var(--evo-cyan);
+    background: rgba(0, 102, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.btn-evo-primary:focus-visible,
+.btn-evo-secondary:focus-visible,
+.hero-evo-step:focus-visible {
+    outline: 2px solid var(--evo-cyan);
+    outline-offset: 3px;
+}
+
+/* Stats strip preserved from original FMX hero */
+.hero-evo-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.25rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.hero-evo-stats .stat-number {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    background: linear-gradient(125deg, #38BDF8 0%, #A855F7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-evo-stats .stat-label {
+    font-size: 0.8rem;
+    color: #CBD5E1;
+}
+
+.hero-evo-stats .stat:last-child .stat-label {
+    color: var(--evo-whatsapp);
+    font-weight: 600;
+}
+
+/* Right floating archaeological telemetry callout (desktop only) */
+.hero-evo-telemetry {
+    align-self: flex-end;
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    pointer-events: none;
+}
+
+.hero-evo-node-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.72rem;
+    border-radius: 999px;
+    background: rgba(5, 8, 20, 0.66);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-family: var(--evo-font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: #E2E8F0;
+    transition: border-color 0.35s var(--evo-ease), color 0.35s var(--evo-ease), transform 0.35s var(--evo-ease);
+}
+
+.hero-evo-node-chip .chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #64748B;
+}
+
+.hero-evo-node-chip.is-active {
+    border-color: var(--evo-cyan);
+    color: #FFFFFF;
+    transform: translateX(-4px);
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+}
+
+.hero-evo-node-chip[data-node="whatsapp"].is-active .chip-dot { background: var(--evo-whatsapp); box-shadow: 0 0 8px var(--evo-whatsapp); }
+.hero-evo-node-chip[data-node="ai"].is-active .chip-dot { background: var(--evo-cyan); box-shadow: 0 0 8px var(--evo-cyan); }
+.hero-evo-node-chip[data-node="systems"].is-active .chip-dot { background: var(--evo-violet); box-shadow: 0 0 8px var(--evo-violet); }
+
+/* =============================================
+   Bottom Dock — Chapter Switcher & Scroll Progress
+   ============================================= */
+
+.hero-evo-dock {
+    position: relative;
+    z-index: 6;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 3vw, 2.5rem) 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.hero-evo-steps {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem;
+    border-radius: 999px;
+    background: rgba(6, 10, 27, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.hero-evo-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 38px;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--evo-text-soft);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.25s var(--evo-ease), background-color 0.25s var(--evo-ease), border-color 0.25s var(--evo-ease);
+    white-space: nowrap;
+}
+
+.hero-evo-step .step-idx {
+    font-family: var(--evo-font-mono);
+    font-size: 0.72rem;
+    color: var(--evo-text-muted);
+}
+
+.hero-evo-step:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.hero-evo-step.is-active {
+    color: #FFFFFF;
+    background: linear-gradient(120deg, rgba(0, 102, 255, 0.34) 0%, rgba(107, 45, 184, 0.38) 100%);
+    border-color: rgba(0, 217, 255, 0.45);
+    box-shadow: 0 0 20px rgba(0, 102, 255, 0.22);
+}
+
+.hero-evo-step.is-active .step-idx {
+    color: var(--evo-cyan);
+}
+
+.hero-evo-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 210px;
+}
+
+.hero-evo-progress-label {
+    font-family: var(--evo-font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--evo-text-soft);
+    white-space: nowrap;
+}
+
+.hero-evo-progress-track {
+    position: relative;
+    flex: 1;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.24);
+    overflow: hidden;
+}
+
+.hero-evo-progress-bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(0.08);
+    background: linear-gradient(90deg, var(--evo-whatsapp) 0%, var(--evo-cyan) 50%, var(--evo-violet) 100%);
+    border-radius: 999px;
+}
+
+/* Smooth transition band into comparison section */
+.hero-evo-bottom-fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 54px;
+    background: linear-gradient(180deg, transparent 0%, rgba(5, 8, 20, 0.85) 100%);
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* =============================================
+   Tablet & Laptop Compact Adjustments
+   ============================================= */
+
+@media (max-width: 1080px) and (min-width: 769px) {
+    .hero-evo-ui {
+        grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+    }
+
+    .hero-evo-telemetry {
+        display: none;
+    }
+}
+
+/* =============================================
+   Mobile / POCO (393x873 & <= 768px)
+   No 300vh sticky trap; crisp 3D frame + tactile pills
+   ============================================= */
+
+@media (max-width: 768px) {
+    .hero.hero-evolution {
+        min-height: auto;
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: clip;
+    }
+
+    .hero-evo-sticky {
+        position: relative;
+        height: auto;
+        min-height: 100svh;
+        width: 100%;
+        max-width: 100%;
+        padding: 76px 0 28px;
+        justify-content: flex-start;
+        gap: 0.75rem;
+        overflow-x: clip;
+    }
+
+    .hero-evo-stage {
+        position: relative;
+        inset: auto;
+        width: calc(100% - 2rem);
+        max-width: 100%;
+        margin: 0 auto;
+        height: clamp(230px, 31svh, 280px);
+        border-radius: 20px;
+        border: 1px solid rgba(0, 217, 255, 0.24);
+        background:
+            radial-gradient(circle at 50% 48%, rgba(107, 45, 184, 0.34) 0%, rgba(8, 14, 38, 0.85) 70%);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        order: 1;
+    }
+
+    .hero-evo-fallback {
+        justify-content: center;
+        padding-right: 0;
+    }
+
+    .hero-evo-fallback-visual {
+        width: min(64vw, 225px);
+    }
+
+    .hero-evo-fallback-badge {
+        bottom: 4%;
+        font-size: 0.6rem;
+    }
+
+    .hero-evo-scrim,
+    .hero-evo-bottom-fade,
+    .hero-evo-telemetry {
+        display: none;
+    }
+
+    .hero-evo-dock {
+        order: 2;
+        width: 100%;
+        max-width: 100%;
+        padding: 0 1rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+        box-sizing: border-box;
+    }
+
+    .hero-evo-steps {
+        width: 100%;
+        max-width: 100%;
+        justify-content: space-between;
+        padding: 0.25rem;
+        gap: 0.2rem;
+        box-sizing: border-box;
+    }
+
+    .hero-evo-step {
+        flex: 1;
+        min-width: 0;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.4rem 0.35rem;
+        font-size: 0.76rem;
+        gap: 0.25rem;
+    }
+
+    .hero-evo-progress-wrap {
+        min-width: 0;
+        width: 100%;
+        padding: 0 0.25rem;
+        box-sizing: border-box;
+    }
+
+    .hero-evo-ui {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0.2rem 1rem 0;
+        gap: 0.75rem;
+        box-sizing: border-box;
+    }
+
+    .hero-evo-copy {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        gap: 0.75rem;
+    }
+
+    .hero-evo-kicker {
+        font-size: 0.64rem;
+        padding: 0.28rem 0.7rem;
+        max-width: 100%;
+    }
+
+    .hero-evo-title {
+        width: 100%;
+        max-width: 100%;
+        font-size: clamp(1.52rem, 6.7vw, 2.02rem);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        padding-right: 0;
+        overflow-wrap: break-word;
+    }
+
+    .hero-evo-title-accent {
+        padding-right: 0;
+    }
+
+    .hero-evo-subtitle {
+        width: 100%;
+        max-width: 100%;
+        font-size: 0.9rem;
+        line-height: 1.48;
+    }
+
+    .hero-evo-act-card {
+        width: 100%;
+        max-width: 100%;
+        padding: 0.75rem 0.9rem;
+        box-sizing: border-box;
+    }
+
+    .hero-evo-act-title {
+        font-size: 0.98rem;
+    }
+
+    .hero-evo-act-desc {
+        font-size: 0.84rem;
+    }
+
+    .hero-evo-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.6rem;
+    }
+
+    .btn-evo-primary,
+    .btn-evo-secondary {
+        width: 100%;
+        min-height: 48px;
+        box-sizing: border-box;
+    }
+
+    .hero-evo-stats {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.45rem;
+        text-align: center;
+        padding-top: 0.65rem;
+    }
+
+    .hero-evo-stats .stat-number {
+        font-size: 1.25rem;
+    }
+
+    .hero-evo-stats .stat-label {
+        font-size: 0.7rem;
+    }
+}
+
+/* =============================================
+   Reduced Motion & Forced Fallback Mode
+   ============================================= */
+
+.hero-evolution.is-fallback-forced {
+    min-height: auto;
+}
+
+.hero-evolution.is-fallback-forced .hero-evo-sticky {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero.hero-evolution {
+        min-height: auto;
+    }
+
+    .hero-evo-sticky {
+        position: relative;
+        height: 100vh;
+        min-height: 620px;
+    }
+
+    .hero-evo-pulse-dot {
+        animation: none;
+    }
+
+    /* Respect reduced motion on fallback video: keep static AVIF/WebP poster */
+    .hero-evo-fallback-video {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    .hero-evo-sticky {
+        height: auto;
+        min-height: 100svh;
+    }
+}

@@ -29,6 +29,13 @@ function initNavigation() {
             this.setAttribute('aria-expanded', String(isExpanded));
         });
 
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+                menuToggle.click();
+                menuToggle.focus();
+            }
+        });
+
         // Close menu when clicking a link
         const navLinks = document.querySelectorAll('.nav-menu a');
         navLinks.forEach(link => {
@@ -49,9 +56,10 @@ function initNavigation() {
         });
     }
 
-    // Navbar scroll effect
-    let lastScroll = 0;
-    window.addEventListener('scroll', function() {
+    // Navbar scroll effect & dark hero contrast sync
+    const heroSection = document.getElementById('inicio');
+    const updateNavbarTone = () => {
+        if (!navbar) return;
         const currentScroll = window.pageYOffset;
 
         if (currentScroll <= 0) {
@@ -60,8 +68,15 @@ function initNavigation() {
             navbar.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.1)';
         }
 
-        lastScroll = currentScroll;
-    }, { passive: true });
+        if (heroSection && heroSection.classList.contains('hero-evolution')) {
+            const heroBottom = heroSection.getBoundingClientRect().bottom;
+            navbar.classList.toggle('navbar--over-hero', heroBottom > 72);
+        }
+    };
+
+    window.addEventListener('scroll', updateNavbarTone, { passive: true });
+    window.addEventListener('resize', updateNavbarTone, { passive: true });
+    updateNavbarTone();
 }
 
 // =============================================
@@ -176,7 +191,7 @@ function initSmoothScroll() {
 
                 window.scrollTo({
                     top: offsetTop,
-                    behavior: 'smooth'
+                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
                 });
             }
         });
@@ -187,32 +202,31 @@ function initSmoothScroll() {
 // Stats Counter Animation
 // =============================================
 
-function animateCounter(element, target, duration) {
+function animateCounter(element, target, duration, suffix = '') {
     let current = 0;
     const increment = target / (duration / 16); // 60fps
 
     const timer = setInterval(() => {
         current += increment;
         if (current >= target) {
-            element.textContent = target;
+            element.textContent = `${target}${suffix}`;
             clearInterval(timer);
         } else {
-            element.textContent = Math.floor(current);
+            element.textContent = `${Math.floor(current)}${suffix}`;
         }
     }, 16);
 }
 
-// Observe stats and trigger counter animation
+// Observe stats and trigger counter animation (keep hero stats immediately readable)
 const statsObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             const statNumbers = entry.target.querySelectorAll('.stat-number');
             statNumbers.forEach(stat => {
-                const text = stat.textContent;
+                const text = stat.textContent.trim();
                 if (text.includes('%')) {
-                    const number = parseInt(text);
-                    stat.textContent = '0%';
-                    animateCounter(stat, number, 1000);
+                    const number = parseInt(text, 10);
+                    stat.textContent = `${Number.isNaN(number) ? 0 : number}%`;
                 }
             });
             statsObserver.unobserve(entry.target);

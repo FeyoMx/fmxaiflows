@@ -1,0 +1,20 @@
+{
+  "version": "web-001-r1",
+  "glbReady": true,
+  "glbPath": "assets/3d/maxi-evolution.glb",
+  "fallbackPoster": "assets/3d/maxi-poster.webp",
+  "fallbackPosterAvif": "assets/3d/maxi-poster.avif",
+  "fallbackVideo": "assets/3d/maxi-turntable.webm",
+  "bytes": {
+    "maxi-evolution.glb": 176672,
+    "maxi-poster.webp": 44672,
+    "maxi-turntable.webm": 260628,
+    "maxi-poster.avif": 35752
+  },
+  "sha256": {
+    "maxi-evolution.glb": "F99854689BC5C4EC6F0A0FD1CEAB7DC8833ED5834E9090CFE6D8B8924BDE2112",
+    "maxi-poster.webp": "9B6451A98B03843BDAC45137447323759B590071CAE59E7EFB75BA060FDBEB00",
+    "maxi-turntable.webm": "9EB6C34A1C58898C3F793D5757F6B88C176868E3DBA7480ED8CC91748359510D",
+    "maxi-poster.avif": "70C119BCC42847E5843BF2A807B68A5E89EF3DB7FCF4F01A338344D9A346CF64"
+  }
+}

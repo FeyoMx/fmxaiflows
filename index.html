@@ -58,7 +58,7 @@
     <link rel="dns-prefetch" href="https://www.google-analytics.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="fmxaiflowslogo.png">
@@ -71,6 +71,18 @@
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="hero-evolution.css?v=r1-final">
+    <link rel="stylesheet" href="experience.css">
+
+    <!-- Import Map for Three.js + Addons (GLTFLoader / DRACOLoader) -->
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+    </script>
 
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PS4S0P5L5M"></script>
@@ -330,26 +342,26 @@
     <a href="#inicio" class="skip-nav">Ir al contenido principal</a>
 
     <!-- Navigation -->
-    <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <nav class="navbar navbar--over-hero" role="navigation" aria-label="Navegación principal">
         <div class="container">
             <div class="nav-wrapper">
                 <div class="logo">
                     <img src="fmxaiflowslogo2.png" alt="FMX AI Flows - Logotipo de automatización WhatsApp Business" width="50" height="50" loading="eager">
                     <span>FMX AI Flows</span>
                 </div>
-                <ul class="nav-menu">
+                <ul class="nav-menu" id="navigation">
                     <li><a href="#inicio">Inicio</a></li>
                     <li><a href="#soluciones">Soluciones</a></li>
                     <li><a href="#meta-tech-provider">Meta</a></li>
                     <li><a href="#paquetes">Paquetes</a></li>
-                    <li><a href="#casos">Casos de Éxito</a></li>
-                    <li><a href="#contacto" class="btn-cta">Contáctanos</a></li>
+                    <li><a href="#casos">Casos reales</a></li>
+                    <li><a href="#contacto" class="btn-cta">Pedir demo</a></li>
                 </ul>
                 <div class="nav-controls">
                     <button class="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
                         <span class="theme-icon">🌙</span>
                     </button>
-                    <button class="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+                    <button class="menu-toggle" aria-controls="navigation" aria-label="Menú de navegación" aria-expanded="false">
                         <span></span>
                         <span></span>
                         <span></span>
@@ -361,95 +373,207 @@
 
     <main id="main-content">
 
-    <!-- Hero Section -->
-    <section id="inicio" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1 class="hero-title">
-                        Automatización WhatsApp Business <span class="gradient-text">Creada para Crecer Contigo</span>
-                    </h1>
-                    <p class="hero-subtitle">
-                        Transforma el caos de mensajes en un sistema ordenado. Automatiza pedidos, citas y atención al cliente con tecnología inteligente n8n. Soluciones 100% mexicanas para PYMES.
-                    </p>
-                    <div class="hero-cta">
-                        <a href="#paquetes" class="btn btn-primary">Ver Paquetes</a>
-                        <a href="#soluciones" class="btn btn-secondary">Conocer Más</a>
+    <!-- Hero Section — WEB-001-NEON FMX Evolution Experience -->
+    <section id="inicio" class="hero hero-evolution" data-stage="1" aria-label="FMX Evolution Experience">
+        <div class="hero-evo-sticky">
+            <div class="hero-evo-grid" aria-hidden="true"></div>
+            <div class="hero-evo-grain" aria-hidden="true"></div>
+
+            <!-- 3D WebGL Stage + Lightweight SVG Fallback (Maxi Original) -->
+            <div class="hero-evo-stage">
+                <canvas class="hero-evo-canvas" aria-label="Maxi 3D evolucionando de asistente en WhatsApp a núcleo de IA y sistemas conectados"></canvas>
+
+                <div class="hero-evo-fallback" aria-hidden="true">
+                    <div class="hero-evo-fallback-visual">
+                        <div class="hero-evo-fallback-media">
+                            <video class="hero-evo-fallback-video" autoplay muted loop playsinline preload="metadata" poster="assets/3d/maxi-poster.webp">
+                                <source src="assets/3d/maxi-turntable.webm" type="video/webm">
+                            </video>
+                            <picture class="hero-evo-fallback-poster">
+                                <source srcset="assets/3d/maxi-poster.avif" type="image/avif">
+                                <img class="hero-evo-fallback-img" src="assets/3d/maxi-poster.webp" alt="Maxi — Mascota oficial de FMX AI Flows" width="480" height="480" loading="eager">
+                            </picture>
+                        </div>
+                        <svg class="hero-evo-fallback-svg" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="fmxGlow" cx="50%" cy="48%" r="48%">
+                                    <stop offset="0%" stop-color="#00D9FF" stop-opacity="0.34"/>
+                                    <stop offset="52%" stop-color="#6B2DB8" stop-opacity="0.28"/>
+                                    <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="fmxShell" x1="120" y1="70" x2="300" y2="330" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFFFFF"/>
+                                    <stop offset="62%" stop-color="#DCE8FF"/>
+                                    <stop offset="100%" stop-color="#A78BFA"/>
+                                </linearGradient>
+                                <linearGradient id="fmxPurple" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#7C3AED"/>
+                                    <stop offset="100%" stop-color="#3B0764"/>
+                                </linearGradient>
+                                <linearGradient id="fmxCore" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#00D9FF"/>
+                                    <stop offset="100%" stop-color="#9333EA"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Constellation & Orbital Rings -->
+                            <circle cx="210" cy="210" r="185" fill="url(#fmxGlow)"/>
+                            <path d="M210 250 C140 215, 92 170, 62 126" stroke="#25D366" stroke-width="2" stroke-opacity="0.65" stroke-dasharray="5 5"/>
+                            <path d="M210 250 C280 210, 326 168, 356 122" stroke="#00D9FF" stroke-width="2" stroke-opacity="0.65" stroke-dasharray="5 5"/>
+                            <path d="M210 250 C295 258, 336 278, 366 300" stroke="#8B5CF6" stroke-width="2" stroke-opacity="0.65" stroke-dasharray="5 5"/>
+                            <circle cx="62" cy="126" r="11" fill="#0B132B" stroke="#25D366" stroke-width="2.5"/>
+                            <circle cx="356" cy="122" r="11" fill="#0B132B" stroke="#00D9FF" stroke-width="2.5"/>
+                            <circle cx="366" cy="300" r="10" fill="#0B132B" stroke="#8B5CF6" stroke-width="2.5"/>
+                            <!-- Headphones -->
+                            <rect x="98" y="138" width="26" height="62" rx="13" fill="url(#fmxPurple)"/>
+                            <rect x="296" y="138" width="26" height="62" rx="13" fill="url(#fmxPurple)"/>
+                            <ellipse cx="101" cy="169" rx="5" ry="20" stroke="#00D9FF" stroke-width="2.5"/>
+                            <ellipse cx="319" cy="169" rx="5" ry="20" stroke="#00D9FF" stroke-width="2.5"/>
+                            <!-- Maxi Helmet -->
+                            <ellipse cx="210" cy="166" rx="92" ry="78" fill="url(#fmxShell)"/>
+                            <rect x="190" y="84" width="40" height="22" rx="7" fill="url(#fmxPurple)"/>
+                            <rect x="200" y="90" width="20" height="10" rx="3" stroke="#00D9FF" stroke-width="2"/>
+                            <!-- Obsidian Visor -->
+                            <rect x="138" y="130" width="144" height="82" rx="32" fill="#040814" stroke="#6B2DB8" stroke-width="3"/>
+                            <!-- Canonical Happy LED Cyan Eyes -->
+                            <path d="M164 176 Q182 149 200 176" stroke="#00E5FF" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M220 176 Q238 149 256 176" stroke="#00E5FF" stroke-width="8" stroke-linecap="round"/>
+                            <!-- Torso + Arms -->
+                            <rect x="150" y="246" width="120" height="86" rx="38" fill="url(#fmxShell)"/>
+                            <rect x="116" y="256" width="32" height="58" rx="16" transform="rotate(16 116 256)" fill="url(#fmxShell)"/>
+                            <rect x="272" y="248" width="32" height="58" rx="16" transform="rotate(-18 272 248)" fill="url(#fmxShell)"/>
+                            <!-- Holographic FMX Core -->
+                            <polygon points="210,264 234,278 234,304 210,318 186,304 186,278" fill="url(#fmxCore)" fill-opacity="0.88" stroke="#00E5FF" stroke-width="2"/>
+                            <!-- Boots -->
+                            <ellipse cx="178" cy="346" rx="28" ry="18" fill="url(#fmxShell)"/>
+                            <ellipse cx="242" cy="346" rx="28" ry="18" fill="url(#fmxShell)"/>
+                            <rect x="154" y="352" width="48" height="8" rx="4" fill="url(#fmxPurple)"/>
+                            <rect x="218" y="352" width="48" height="8" rx="4" fill="url(#fmxPurple)"/>
+                        </svg>
+                        <span class="hero-evo-fallback-badge">Maxi · FMX Evolution</span>
                     </div>
-                    <div class="hero-stats">
+                </div>
+            </div>
+
+            <div class="hero-evo-scrim" aria-hidden="true"></div>
+            <div class="hero-evo-bottom-fade" aria-hidden="true"></div>
+
+            <!-- Editorial & Commercial Foreground HUD -->
+            <div class="hero-evo-ui">
+                <div class="hero-evo-copy">
+                    <div class="hero-evo-kicker">
+                        <span class="hero-evo-pulse-dot" aria-hidden="true"></span>
+                        <span>FMX // EVOLUTION EXPERIENCE</span>
+                    </div>
+
+                    <h1 class="hero-evo-title">
+                        Automatización, IA y Sistemas
+                        <span class="hero-evo-title-accent">Conectados para Crecer</span>
+                    </h1>
+
+                    <p class="hero-evo-subtitle">
+                        Convertimos WhatsApp, inteligencia artificial y tus operaciones en una arquitectura real que vende, agenda y opera 24/7. Esta web es una muestra viva de lo que construimos con n8n y tecnología oficial Meta.
+                    </p>
+
+                    <article class="hero-evo-act-card" data-stage="1" aria-live="polite">
+                        <div class="hero-evo-act-meta">
+                            <span class="hero-evo-act-code">ACT 01 // WHATSAPP</span>
+                            <span class="hero-evo-act-tag">ENTRADA 24/7</span>
+                        </div>
+                        <h2 class="hero-evo-act-title">De caos de mensajes a recepción inteligente</h2>
+                        <p class="hero-evo-act-desc">Maxi atiende cada conversación en WhatsApp Business Cloud API al instante para calificar leads y dar seguimiento oportuno.</p>
+                    </article>
+
+                    <div class="hero-evo-actions">
+                        <a href="https://wa.me/5217711258884?text=Hola%2C%20vi%20la%20experiencia%20FMX%20Evolution%20y%20quiero%20automatizar%20mi%20negocio"
+                           class="btn-evo-primary"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <span aria-hidden="true">💬</span>
+                            <span>Hablar por WhatsApp</span>
+                        </a>
+                        <a href="#paquetes" class="btn-evo-secondary">
+                            <span>Ver Paquetes</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-stats hero-evo-stats">
                         <div class="stat">
                             <span class="stat-number">100%</span>
                             <span class="stat-label">Mexicano</span>
                         </div>
                         <div class="stat">
                             <span class="stat-number">24/7</span>
-                            <span class="stat-label">Disponible</span>
+                            <span class="stat-label">Atención Activa</span>
                         </div>
                         <div class="stat">
-                            <span class="stat-number">0%</span>
-                            <span class="stat-label">Mensajes Perdidos</span>
+                            <span class="stat-number">Meta API</span>
+                            <span class="stat-label">Integración Oficial</span>
                         </div>
                     </div>
                 </div>
-                <div class="hero-image">
-                    <div class="floating-card card-1">
-                        <div class="card-icon" aria-hidden="true">💬</div>
-                        <div class="card-text">WhatsApp Business</div>
+
+                <!-- Right Archaeological Telemetry Chips (Desktop) -->
+                <div class="hero-evo-telemetry" aria-hidden="true">
+                    <div class="hero-evo-node-chip is-active" data-node="whatsapp">
+                        <span class="chip-dot"></span>
+                        <span>01 · WHATSAPP CLOUD API</span>
                     </div>
-                    <div class="floating-card card-2">
-                        <div class="card-icon" aria-hidden="true">⚡</div>
-                        <div class="card-text">Automatización n8n</div>
+                    <div class="hero-evo-node-chip" data-node="ai">
+                        <span class="chip-dot"></span>
+                        <span>02 · NÚCLEO IA MULTIMODAL</span>
                     </div>
-                    <div class="floating-card card-3">
-                        <div class="card-icon" aria-hidden="true">📊</div>
-                        <div class="card-text">Google Sheets</div>
+                    <div class="hero-evo-node-chip" data-node="systems">
+                        <span class="chip-dot"></span>
+                        <span>03 · N8N · CRM · PAGOS</span>
                     </div>
-                    <img src="fmxaiflowslogo.png" alt="FMX AI Flows - Plataforma de automatización WhatsApp con n8n" class="hero-logo" width="300" height="300" loading="eager" fetchpriority="high">
+                </div>
+            </div>
+
+            <!-- Interactive Chapter Switcher & Scroll Progress Dock -->
+            <div class="hero-evo-dock">
+                <div class="hero-evo-steps" role="group" aria-label="Etapas de evolución FMX">
+                    <button type="button" class="hero-evo-step is-active" data-stage="1" aria-pressed="true">
+                        <span class="step-idx">01</span>
+                        <span>WhatsApp</span>
+                    </button>
+                    <button type="button" class="hero-evo-step" data-stage="2" aria-pressed="false">
+                        <span class="step-idx">02</span>
+                        <span>IA</span>
+                    </button>
+                    <button type="button" class="hero-evo-step" data-stage="3" aria-pressed="false">
+                        <span class="step-idx">03</span>
+                        <span>Sistemas</span>
+                    </button>
+                </div>
+
+                <div class="hero-evo-progress-wrap" aria-hidden="true">
+                    <span class="hero-evo-progress-label">EVO 08%</span>
+                    <div class="hero-evo-progress-track">
+                        <div class="hero-evo-progress-bar"></div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="hero-background" aria-hidden="true">
-            <div class="gradient-orb orb-1"></div>
-            <div class="gradient-orb orb-2"></div>
-        </div>
     </section>
 
-    <!-- Comparison Section -->
-    <section class="comparison">
-        <div class="container">
-            <h2 class="section-title">¿Caos de Mensajes o <span class="gradient-text">Flujo Imparable?</span></h2>
-            <div class="comparison-grid">
-                <article class="comparison-card chaos">
-                    <div class="comparison-header">
-                        <span class="comparison-icon" aria-hidden="true">😰</span>
-                        <h3>Sin Automatización</h3>
-                    </div>
-                    <ul class="comparison-list">
-                        <li>❌ Mensajes perdidos y clientes frustrados</li>
-                        <li>❌ Horas respondiendo lo mismo</li>
-                        <li>❌ Pedidos desorganizados en múltiples chats</li>
-                        <li>❌ Citas olvidadas y cancelaciones</li>
-                        <li>❌ No hay tiempo para crecer el negocio</li>
-                    </ul>
-                </article>
-                <article class="comparison-card flow">
-                    <div class="comparison-header">
-                        <span class="comparison-icon" aria-hidden="true">🚀</span>
-                        <h3>Con FMX AI Flows</h3>
-                    </div>
-                    <ul class="comparison-list">
-                        <li>✅ Respuestas automáticas 24/7</li>
-                        <li>✅ Pedidos organizados en Google Sheets</li>
-                        <li>✅ Recordatorios automáticos de citas</li>
-                        <li>✅ FAQ respondidas al instante</li>
-                        <li>✅ Más tiempo para hacer crecer tu negocio</li>
-                    </ul>
-                </article>
+    <!-- Servicios -->
+    <section id="soluciones" class="journey">
+        <div class="container split">
+            <div>
+                <p class="eyeline">01 / Servicios</p>
+                <h2>Del primer mensaje a una <span>cita confirmada.</span></h2>
+                <p>Diseñamos tu web y conectamos WhatsApp, inteligencia artificial y CRM. Así funciona cuando un cliente quiere reservar.</p>
+                <a href="#casos">Ver proyectos reales ↗</a>
             </div>
+            <ol>
+                <li><strong>Web y WhatsApp</strong>El cliente elige un servicio en tu sitio y abre WhatsApp para consultar horarios.</li>
+                <li><strong>Atención con IA</strong>El asistente responde dudas, pide los datos de la reserva y consulta tu disponibilidad.</li>
+                <li><strong>Automatización y CRM</strong>El flujo agenda la cita en Google Calendar, actualiza la ficha del cliente y envía un recordatorio por WhatsApp.</li>
+            </ol>
         </div>
     </section>
 
-    <!-- Meta Tech Provider Section -->
     <section id="meta-tech-provider" class="meta-provider-section">
         <div class="container">
             <div class="meta-provider-card">
@@ -457,14 +581,14 @@
                     <img src="metatechprovider.png" alt="Meta Tech Provider" class="meta-provider-logo" width="240" height="111" loading="lazy">
                 </div>
                 <div class="meta-provider-content">
-                    <p class="meta-provider-kicker">Proveedor autorizado para WhatsApp Business Platform</p>
-                    <h2 class="section-title">Onboarding oficial de <span class="gradient-text">WhatsApp Cloud API</span></h2>
+                    <p class="meta-provider-kicker">02 / Meta Tech Provider</p>
+                    <h2 class="section-title">Conexión oficial con <span class="gradient-text">WhatsApp Cloud API</span></h2>
                     <p class="meta-provider-copy">
                         Como Meta Tech Provider oficial, ayudamos a empresas confirmadas a conectar WhatsApp Business Platform con Meta, preparar su Business Portfolio y dejar lista la infraestructura para automatización, atención y ventas.
                     </p>
                     <div class="meta-provider-actions">
                         <a href="https://wa.me/5217711258884?text=Hola%2C%20quiero%20iniciar%20el%20proceso%20de%20onboarding%20oficial%20de%20WhatsApp%20Cloud%20API%20con%20FMX%20AI%20Flows" class="btn btn-primary btn-large" target="_blank" rel="noopener noreferrer">
-                            Contactar para iniciar el proceso
+                            Iniciar por WhatsApp
                         </a>
                         <a href="mailto:fmxaiflows@gmail.com?subject=Onboarding%20WhatsApp%20Cloud%20API%20con%20Meta&body=Hola%20FMX%20AI%20Flows%2C%20quiero%20iniciar%20el%20proceso%20de%20onboarding%20oficial%20de%20WhatsApp%20Business%20Platform." class="btn btn-secondary btn-large">
                             Solicitar por email
@@ -489,62 +613,194 @@
         </div>
     </section>
 
-    <!-- Solutions Section -->
-    <section id="soluciones" class="solutions">
+    <section id="casos" class="casos-section">
         <div class="container">
-            <h2 class="section-title">Soluciones de Automatización por <span class="gradient-text">Nicho</span></h2>
-            <div class="solutions-grid">
-                <article class="solution-card">
-                    <div class="solution-icon" aria-hidden="true">🍔</div>
-                    <h3>Ventas & Comida</h3>
-                    <p class="solution-tagline">"Construye una Máquina de Ventas que No Pide Aumento"</p>
-                    <ul class="solution-features">
-                        <li>Catálogo de productos automático en WhatsApp</li>
-                        <li>Toma de pedidos automatizada por WhatsApp</li>
-                        <li>Confirmación y seguimiento de pedidos</li>
-                        <li>Registro automático en Google Sheets</li>
+            <p class="eyeline">03 / Casos reales</p>
+            <h2 class="section-title">Automatización <span class="gradient-text">en la práctica</span></h2>
+
+
+            <div class="casos-grid">
+
+                <!-- Caso 1: CapiBobba -->
+                <article class="caso-card">
+                    <div class="caso-header">
+                        <div class="caso-avatar" aria-hidden="true">01</div>
+                        <div class="caso-meta">
+                            <span class="caso-tag">Ventas & Comida</span>
+                            <h3 class="caso-nombre">CapiBobba</h3>
+                            <p class="caso-agente">Agente: <strong>Capibot</strong></p>
+                        </div>
+                    </div>
+                    <p class="caso-titulo">Del menú a preparación</p>
+                    <p class="caso-desc">Guía al usuario por el menú, captura pedidos y los procesa directamente hacia el equipo de preparación — sin intervención humana.</p>
+
+                    <ul class="caso-stack" aria-label="Stack tecnológico">
+                        <li>Node.js</li>
+                        <li>n8n</li>
+                        <li>Gemini Flash</li>
+                        <li>WABA</li>
                     </ul>
                 </article>
-                <article class="solution-card">
-                    <div class="solution-icon" aria-hidden="true">💼</div>
-                    <h3>Servicios & Citas</h3>
-                    <p class="solution-tagline">"Libera la Agenda y Recupera tu Vida"</p>
-                    <ul class="solution-features">
-                        <li>Agendamiento automático de citas</li>
-                        <li>Recordatorios automáticos previos a citas</li>
-                        <li>Gestión inteligente de cancelaciones</li>
-                        <li>Sincronización con Google Calendar</li>
+
+                <!-- Caso 2: Preincoh -->
+                <article class="caso-card">
+                    <div class="caso-header">
+                        <div class="caso-avatar" aria-hidden="true">02</div>
+                        <div class="caso-meta">
+                            <span class="caso-tag">Servicios Industriales</span>
+                            <h3 class="caso-nombre">Preincoh</h3>
+                            <p class="caso-agente">Agente: <strong>Fredd</strong></p>
+                        </div>
+                    </div>
+                    <p class="caso-titulo">Consultas al área correcta</p>
+                    <p class="caso-desc">Clasifica las consultas técnicas y dirige a cada prospecto al departamento que puede atenderlo.</p>
+
+                    <ul class="caso-stack" aria-label="Stack tecnológico">
+                        <li>Python</li>
+                        <li>Twilio API</li>
+                        <li>GPT-5 Mini</li>
                     </ul>
                 </article>
-                <article class="solution-card">
-                    <div class="solution-icon" aria-hidden="true">🏪</div>
-                    <h3>Negocios Locales</h3>
-                    <p class="solution-tagline">"Atención Profesional sin Contratar Personal"</p>
-                    <ul class="solution-features">
-                        <li>Respuestas instantáneas a preguntas frecuentes</li>
-                        <li>Información de horarios y ubicación automática</li>
-                        <li>Gestión eficiente de consultas</li>
-                        <li>Base de datos de clientes organizada</li>
+
+                <!-- Caso 3: XocoLate -->
+                <article class="caso-card">
+                    <div class="caso-header">
+                        <div class="caso-avatar" aria-hidden="true">03</div>
+                        <div class="caso-meta">
+                            <span class="caso-tag">E-commerce Gourmet</span>
+                            <h3 class="caso-nombre">XocoLate</h3>
+                            <p class="caso-agente">Agente: <strong>Nat</strong></p>
+                        </div>
+                    </div>
+                    <p class="caso-titulo">El catálogo dentro del chat</p>
+                    <p class="caso-desc">Atención al cliente 24/7 y gestión de catálogo de productos directamente en el chat, sin costo de plataformas cerradas.</p>
+
+                    <ul class="caso-stack" aria-label="Stack tecnológico">
+                        <li>n8n</li>
+                        <li>Groq</li>
+                        <li>Evolution API</li>
                     </ul>
                 </article>
+
+                <!-- Caso 4: FMX AI Flows / Max -->
+                <article class="caso-card caso-card--featured">
+
+                    <div class="caso-header">
+                        <div class="caso-avatar" aria-hidden="true">04</div>
+                        <div class="caso-meta">
+                            <span class="caso-tag">Lead Generation</span>
+                            <h3 class="caso-nombre">FMX AI Flows</h3>
+                            <p class="caso-agente">Agente: <strong>Max</strong></p>
+                        </div>
+                    </div>
+                    <p class="caso-titulo">De prospecto a cita</p>
+                    <p class="caso-desc">Califica leads, entrega información de paquetes y agenda consultorías automáticamente — todo en WhatsApp, en tiempo real.</p>
+
+                    <ul class="caso-stack" aria-label="Stack tecnológico">
+                        <li>n8n</li>
+                        <li>WABA</li>
+                        <li>GPT-5 Mini</li>
+                        <li>Google Sheets</li>
+                        <li>Google Calendar</li>
+                    </ul>
+                </article>
+
+                <!-- Caso 5: MyVisaGO -->
+                <article class="caso-card">
+                    <div class="caso-header">
+                        <div class="caso-avatar" aria-hidden="true">05</div>
+                        <div class="caso-meta">
+                            <span class="caso-tag">Servicios Migratorios</span>
+                            <h3 class="caso-nombre">MyVisaGO</h3>
+                            <p class="caso-agente">Agente: <strong>Alex</strong></p>
+                        </div>
+                    </div>
+                    <p class="caso-titulo">Seguimiento desde Telegram</p>
+                    <p class="caso-desc">Explica el trámite simultáneo a quienes aún no tienen pasaporte, comparte ubicación y reseñas y avisa al equipo por Telegram.</p>
+
+                    <ul class="caso-stack" aria-label="Stack tecnológico">
+                        <li>n8n</li>
+                        <li>WABA</li>
+                        <li>GPT-5 Mini</li>
+                        <li>Google Maps API</li>
+                        <li>Telegram Bot</li>
+                    </ul>
+                </article>
+
+                <!-- Caso 6: Passion Café -->
+                <article class="caso-card">
+                    <div class="caso-header">
+                        <div class="caso-avatar" aria-hidden="true">06</div>
+                        <div class="caso-meta">
+                            <span class="caso-tag">Café de Especialidad</span>
+                            <h3 class="caso-nombre">Passion Café</h3>
+                            <p class="caso-agente">Agente: <strong>Sol</strong></p>
+                        </div>
+                    </div>
+                    <p class="caso-titulo">Pedidos en una sola hoja</p>
+                    <p class="caso-desc">Toma de pedidos rápida en horas pico, registro automático en hojas de cálculo, menú completo y ubicación enviados de forma instantánea.</p>
+
+                    <ul class="caso-stack" aria-label="Stack tecnológico">
+                        <li>n8n</li>
+                        <li>WABA</li>
+                        <li>GPT</li>
+                        <li>Gemini 3.0</li>
+                        <li>Google Sheets</li>
+                    </ul>
+                </article>
+
+            </div><!-- .casos-grid -->
+        </div>
+    </section>
+
+    <section class="connections">
+        <div class="container split">
+            <div>
+                <p class="eyeline">04 / Integraciones</p>
+                <h2>Conecta las herramientas que <span>ya usas.</span></h2>
+                <p>Con n8n podemos enlazar más de 400 aplicaciones. Explora las opciones por función.</p>
+                <a href="#contacto" class="btn btn-primary">Consultar integración</a>
+            </div>
+            <div>
+            <details><summary>Infraestructura y seguridad</summary>
+                <ul><li><strong>n8n</strong> · Motor de automatización de código abierto</li><li><strong>Cloud Hosting</strong> · AWS, Google Cloud, Digital Ocean</li><li><strong>Seguridad</strong> · SSL/TLS, OAuth2, Webhooks seguros</li></ul>
+            </details>
+            <details><summary>Canales de Comunicación</summary>
+                <ul><li><strong>WhatsApp Business API</strong> · API oficial y Evolution API</li><li><strong>Email</strong> · Gmail, Outlook, SendGrid</li><li><strong>Telegram</strong> · Bots y notificaciones</li><li><strong>SMS</strong> · Twilio, MessageBird</li><li><strong>Slack</strong> · Comunicación de equipo</li><li><strong>Discord</strong> · Comunidades y notificaciones</li></ul>
+            </details>
+            <details><summary>Productividad & Datos</summary>
+                <ul><li><strong>Google Sheets</strong> · Base de datos simple y poderosa</li><li><strong>Google Calendar</strong> · Gestión de citas y eventos</li><li><strong>Google Drive</strong> · Almacenamiento de archivos</li><li><strong>Notion</strong> · Documentación y bases de datos</li><li><strong>Airtable</strong> · Base de datos visual</li><li><strong>Trello</strong> · Gestión de proyectos</li></ul>
+            </details>
+            <details><summary>E-commerce & Pagos</summary>
+                <ul><li><strong>Shopify</strong> · Tienda online completa</li><li><strong>WooCommerce</strong> · WordPress e-commerce</li><li><strong>Stripe</strong> · Pagos en línea</li><li><strong>PayPal</strong> · Pagos globales en línea</li><li><strong>Mercado Pago</strong> · Pagos para México</li><li><strong>Conekta</strong> · Pagos mexicanos</li></ul>
+            </details>
+            <details><summary>CRM & Marketing</summary>
+                <ul><li><strong>HubSpot</strong> · CRM y marketing</li><li><strong>Mailchimp</strong> · Email marketing</li><li><strong>ActiveCampaign</strong> · Automatización de marketing</li><li><strong>Salesforce</strong> · CRM empresarial</li><li><strong>Zoho CRM</strong> · Suite de negocios</li><li><strong>Facebook Ads</strong> · Publicidad y leads</li></ul>
+            </details>
+            <details><summary>Inteligencia Artificial</summary>
+                <ul><li><strong>OpenAI</strong> · ChatGPT, GPT-4</li><li><strong>Anthropic Claude</strong> · IA conversacional avanzada</li><li><strong>Midjourney</strong> · Generación de imágenes</li><li><strong>ElevenLabs</strong> · Voz AI realista</li><li><strong>Google AI</strong> · Gemini, Vision API</li><li><strong>Pinecone</strong> · Búsqueda vectorial</li></ul>
+            </details>
+            <details><summary>Bases de Datos</summary>
+                <ul><li><strong>PostgreSQL</strong> · Base de datos relacional</li><li><strong>MongoDB</strong> · Base de datos NoSQL</li><li><strong>Firebase</strong> · Backend en tiempo real</li><li><strong>Redis</strong> · Cache y mensajería</li><li><strong>MySQL</strong> · Base de datos popular</li><li><strong>Supabase</strong> · Backend open source</li></ul>
+            </details>
             </div>
         </div>
     </section>
 
-    <!-- Pricing Section -->
     <section id="paquetes" class="pricing">
         <div class="container">
-            <h2 class="section-title">Elige tu <span class="gradient-text">Flujo de Automatización</span></h2>
-            <p class="section-subtitle">Precios diseñados para emprendedores mexicanos - Todos con prueba gratis 3 días</p>
+            <p class="eyeline">05 / Paquetes en MXN</p>
+            <h2 class="section-title">Elige tu <span class="gradient-text">nivel de automatización</span></h2>
+            <p class="section-subtitle">Todos los paquetes incluyen 3 días de prueba gratis.</p>
             <div class="pricing-grid">
                 <!-- Micro Flujo -->
                 <article class="pricing-card" itemscope itemtype="https://schema.org/Offer">
                     <div class="pricing-badge">Prueba Gratis 3 Días</div>
                     <h3 class="pricing-title" itemprop="name">El Micro Flujo</h3>
-                    <p class="pricing-subtitle">La Semilla</p>
+                    <p class="pricing-subtitle">Preguntas frecuentes</p>
                     <div class="pricing-price">
                         <span class="price-setup">$500 - $1,500</span>
-                        <span class="price-label">Setup único</span>
+                        <span class="price-label">Implementación única</span>
                     </div>
                     <div class="pricing-monthly">
                         <span class="price-amount" itemprop="price">$200 - $500</span>
@@ -564,10 +820,10 @@
                 <article class="pricing-card featured" itemscope itemtype="https://schema.org/Offer">
                     <div class="pricing-badge popular">Más Popular</div>
                     <h3 class="pricing-title" itemprop="name">El Flujo Esencial</h3>
-                    <p class="pricing-subtitle">El Motor</p>
+                    <p class="pricing-subtitle">Pedidos o citas</p>
                     <div class="pricing-price">
                         <span class="price-setup">$5,000 - $12,000</span>
-                        <span class="price-label">Setup único</span>
+                        <span class="price-label">Implementación única</span>
                     </div>
                     <div class="pricing-monthly">
                         <span class="price-amount" itemprop="price">$800 - $2,500</span>
@@ -588,10 +844,10 @@
                 <article class="pricing-card" itemscope itemtype="https://schema.org/Offer">
                     <div class="pricing-badge">Personalizado</div>
                     <h3 class="pricing-title" itemprop="name">El Flujo Imparable</h3>
-                    <p class="pricing-subtitle">El Sistema</p>
+                    <p class="pricing-subtitle">Procesos a medida</p>
                     <div class="pricing-price">
                         <span class="price-setup">$18,000+</span>
-                        <span class="price-label">Setup único</span>
+                        <span class="price-label">Implementación única</span>
                     </div>
                     <div class="pricing-monthly">
                         <span class="price-amount" itemprop="price">$3,000 - $8,000+</span>
@@ -611,434 +867,18 @@
         </div>
     </section>
 
-    <!-- Technology Stack Section -->
-    <section class="tech-stack">
-        <div class="container">
-            <h2 class="section-title">Tecnología <span class="gradient-text">Flexible y Potente</span></h2>
-            <p class="section-subtitle">Integraciones ilimitadas con más de 400 herramientas que ya usas</p>
-
-            <!-- Core Technologies -->
-            <div class="tech-category">
-                <h3 class="tech-category-title">Plataforma Core</h3>
-                <div class="tech-grid-core">
-                    <article class="tech-card featured-tech">
-                        <div class="tech-icon" aria-hidden="true">⚡</div>
-                        <h4>n8n</h4>
-                        <p>Motor de automatización de código abierto</p>
-                    </article>
-                    <article class="tech-card featured-tech">
-                        <div class="tech-icon" aria-hidden="true">☁️</div>
-                        <h4>Cloud Hosting</h4>
-                        <p>AWS, Google Cloud, Digital Ocean</p>
-                    </article>
-                    <article class="tech-card featured-tech">
-                        <div class="tech-icon" aria-hidden="true">🔒</div>
-                        <h4>Seguridad</h4>
-                        <p>SSL/TLS, OAuth2, Webhooks seguros</p>
-                    </article>
-                </div>
-            </div>
-
-            <!-- Communication Channels -->
-            <div class="tech-category">
-                <h3 class="tech-category-title">Canales de Comunicación</h3>
-                <div class="tech-grid">
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">💬</div>
-                        <h4>WhatsApp Business API</h4>
-                        <p>API oficial y Evolution API</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">📧</div>
-                        <h4>Email</h4>
-                        <p>Gmail, Outlook, SendGrid</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">💬</div>
-                        <h4>Telegram</h4>
-                        <p>Bots y notificaciones</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">📱</div>
-                        <h4>SMS</h4>
-                        <p>Twilio, MessageBird</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">💼</div>
-                        <h4>Slack</h4>
-                        <p>Comunicación de equipo</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🎯</div>
-                        <h4>Discord</h4>
-                        <p>Comunidades y notificaciones</p>
-                    </article>
-                </div>
-            </div>
-
-            <!-- Productivity Tools -->
-            <div class="tech-category">
-                <h3 class="tech-category-title">Productividad & Datos</h3>
-                <div class="tech-grid">
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">📊</div>
-                        <h4>Google Sheets</h4>
-                        <p>Base de datos simple y poderosa</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">📅</div>
-                        <h4>Google Calendar</h4>
-                        <p>Gestión de citas y eventos</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">📁</div>
-                        <h4>Google Drive</h4>
-                        <p>Almacenamiento de archivos</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">📋</div>
-                        <h4>Notion</h4>
-                        <p>Documentación y bases de datos</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">📊</div>
-                        <h4>Airtable</h4>
-                        <p>Base de datos visual</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">📝</div>
-                        <h4>Trello</h4>
-                        <p>Gestión de proyectos</p>
-                    </article>
-                </div>
-            </div>
-
-            <!-- E-commerce & Payments -->
-            <div class="tech-category">
-                <h3 class="tech-category-title">E-commerce & Pagos</h3>
-                <div class="tech-grid">
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🛒</div>
-                        <h4>Shopify</h4>
-                        <p>Tienda online completa</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🛍️</div>
-                        <h4>WooCommerce</h4>
-                        <p>WordPress e-commerce</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">💳</div>
-                        <h4>Stripe</h4>
-                        <p>Pagos en línea</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">💰</div>
-                        <h4>PayPal</h4>
-                        <p>Pagos globales en línea</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🇲🇽</div>
-                        <h4>Mercado Pago</h4>
-                        <p>Pagos para México</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">💳</div>
-                        <h4>Conekta</h4>
-                        <p>Pagos mexicanos</p>
-                    </article>
-                </div>
-            </div>
-
-            <!-- CRM & Marketing -->
-            <div class="tech-category">
-                <h3 class="tech-category-title">CRM & Marketing</h3>
-                <div class="tech-grid">
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">👥</div>
-                        <h4>HubSpot</h4>
-                        <p>CRM y marketing</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">📧</div>
-                        <h4>Mailchimp</h4>
-                        <p>Email marketing</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🎯</div>
-                        <h4>ActiveCampaign</h4>
-                        <p>Automatización de marketing</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">📊</div>
-                        <h4>Salesforce</h4>
-                        <p>CRM empresarial</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">💼</div>
-                        <h4>Zoho CRM</h4>
-                        <p>Suite de negocios</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🔔</div>
-                        <h4>Facebook Ads</h4>
-                        <p>Publicidad y leads</p>
-                    </article>
-                </div>
-            </div>
-
-            <!-- AI & Advanced -->
-            <div class="tech-category">
-                <h3 class="tech-category-title">Inteligencia Artificial</h3>
-                <div class="tech-grid">
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🤖</div>
-                        <h4>OpenAI</h4>
-                        <p>ChatGPT, GPT-4</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🧠</div>
-                        <h4>Anthropic Claude</h4>
-                        <p>IA conversacional avanzada</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🎨</div>
-                        <h4>Midjourney</h4>
-                        <p>Generación de imágenes</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🗣️</div>
-                        <h4>ElevenLabs</h4>
-                        <p>Voz AI realista</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">📊</div>
-                        <h4>Google AI</h4>
-                        <p>Gemini, Vision API</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🔍</div>
-                        <h4>Pinecone</h4>
-                        <p>Búsqueda vectorial</p>
-                    </article>
-                </div>
-            </div>
-
-            <!-- Databases -->
-            <div class="tech-category">
-                <h3 class="tech-category-title">Bases de Datos</h3>
-                <div class="tech-grid">
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🗄️</div>
-                        <h4>PostgreSQL</h4>
-                        <p>Base de datos relacional</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🍃</div>
-                        <h4>MongoDB</h4>
-                        <p>Base de datos NoSQL</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🔥</div>
-                        <h4>Firebase</h4>
-                        <p>Backend en tiempo real</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">⚡</div>
-                        <h4>Redis</h4>
-                        <p>Cache y mensajería</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🐬</div>
-                        <h4>MySQL</h4>
-                        <p>Base de datos popular</p>
-                    </article>
-                    <article class="tech-card">
-                        <div class="tech-icon" aria-hidden="true">🔷</div>
-                        <h4>Supabase</h4>
-                        <p>Backend open source</p>
-                    </article>
-                </div>
-            </div>
-
-            <div class="tech-cta">
-                <p class="tech-cta-text">¿No ves tu herramienta favorita? <strong>n8n se integra con más de 400+ aplicaciones</strong></p>
-                <a href="#contacto" class="btn btn-primary">Consultar Integración</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Casos de Éxito Section -->
-    <section id="casos" class="casos-section">
-        <div class="container">
-            <h2 class="section-title">Proyectos <span class="gradient-text">Reales, Resultados Reales</span></h2>
-            <p class="section-subtitle">Cada automatización construida con n8n, IA y WhatsApp Business para negocios mexicanos que ya crecen.</p>
-
-            <div class="casos-grid">
-
-                <!-- Caso 1: CapiBobba -->
-                <article class="caso-card">
-                    <div class="caso-header">
-                        <div class="caso-avatar" aria-hidden="true">🧋</div>
-                        <div class="caso-meta">
-                            <span class="caso-tag">Ventas & Comida</span>
-                            <h3 class="caso-nombre">CapiBobba</h3>
-                            <p class="caso-agente">Agente: <strong>Capibot</strong></p>
-                        </div>
-                    </div>
-                    <p class="caso-titulo">El Origen de la Eficiencia en Ventas</p>
-                    <p class="caso-desc">Guía al usuario por el menú, captura pedidos y los procesa directamente hacia el equipo de preparación — sin intervención humana.</p>
-                    <div class="caso-challenge">
-                        <span class="caso-label">Desafío</span>
-                        <p>Gestionar alto volumen de pedidos y consultas de menú de forma personalizada.</p>
-                    </div>
-                    <ul class="caso-stack" aria-label="Stack tecnológico">
-                        <li>Node.js</li>
-                        <li>n8n</li>
-                        <li>Gemini Flash</li>
-                        <li>WABA</li>
-                    </ul>
-                </article>
-
-                <!-- Caso 2: Preincoh -->
-                <article class="caso-card">
-                    <div class="caso-header">
-                        <div class="caso-avatar" aria-hidden="true">🏭</div>
-                        <div class="caso-meta">
-                            <span class="caso-tag">Servicios Industriales</span>
-                            <h3 class="caso-nombre">Preincoh</h3>
-                            <p class="caso-agente">Agente: <strong>Fredd</strong></p>
-                        </div>
-                    </div>
-                    <p class="caso-titulo">Potencia y Robustez en Servicios</p>
-                    <p class="caso-desc">Filtra consultas técnicas e inteligentemente dirige leads al departamento correcto — escalable para entornos corporativos.</p>
-                    <div class="caso-challenge">
-                        <span class="caso-label">Desafío</span>
-                        <p>Canal de comunicación estable y escalable para empresa de servicios/industria.</p>
-                    </div>
-                    <ul class="caso-stack" aria-label="Stack tecnológico">
-                        <li>Python</li>
-                        <li>Twilio API</li>
-                        <li>GPT-5 Mini</li>
-                    </ul>
-                </article>
-
-                <!-- Caso 3: XocoLate -->
-                <article class="caso-card">
-                    <div class="caso-header">
-                        <div class="caso-avatar" aria-hidden="true">🍫</div>
-                        <div class="caso-meta">
-                            <span class="caso-tag">E-commerce Gourmet</span>
-                            <h3 class="caso-nombre">XocoLate</h3>
-                            <p class="caso-agente">Agente: <strong>Nat</strong></p>
-                        </div>
-                    </div>
-                    <p class="caso-titulo">Agilidad y Conectividad Abierta</p>
-                    <p class="caso-desc">Atención al cliente 24/7 y gestión de catálogo de productos directamente en el chat, sin costo de plataformas cerradas.</p>
-                    <div class="caso-challenge">
-                        <span class="caso-label">Desafío</span>
-                        <p>Gestión dinámica de mensajes para marca gourmet con catálogo cambiante.</p>
-                    </div>
-                    <ul class="caso-stack" aria-label="Stack tecnológico">
-                        <li>n8n</li>
-                        <li>Groq</li>
-                        <li>Evolution API</li>
-                    </ul>
-                </article>
-
-                <!-- Caso 4: FMX AI Flows / Max -->
-                <article class="caso-card caso-card--featured">
-                    <div class="caso-badge">Nuestra Carta de Presentación</div>
-                    <div class="caso-header">
-                        <div class="caso-avatar" aria-hidden="true">🤖</div>
-                        <div class="caso-meta">
-                            <span class="caso-tag">Lead Generation</span>
-                            <h3 class="caso-nombre">FMX AI Flows</h3>
-                            <p class="caso-agente">Agente: <strong>Max</strong></p>
-                        </div>
-                    </div>
-                    <p class="caso-titulo">Prueba Viviente de que Funciona</p>
-                    <p class="caso-desc">Califica leads, entrega información de paquetes y agenda consultorías automáticamente — todo en WhatsApp, en tiempo real.</p>
-                    <div class="caso-challenge">
-                        <span class="caso-label">Propósito</span>
-                        <p>Demostrar el potencial de la automatización a prospectos en tiempo real.</p>
-                    </div>
-                    <ul class="caso-stack" aria-label="Stack tecnológico">
-                        <li>n8n</li>
-                        <li>WABA</li>
-                        <li>GPT-5 Mini</li>
-                        <li>Google Sheets</li>
-                        <li>Google Calendar</li>
-                    </ul>
-                </article>
-
-                <!-- Caso 5: MyVisaGO -->
-                <article class="caso-card">
-                    <div class="caso-header">
-                        <div class="caso-avatar" aria-hidden="true">✈️</div>
-                        <div class="caso-meta">
-                            <span class="caso-tag">Servicios Migratorios</span>
-                            <h3 class="caso-nombre">MyVisaGO</h3>
-                            <p class="caso-agente">Agente: <strong>Alex</strong></p>
-                        </div>
-                    </div>
-                    <p class="caso-titulo">El Consultor Estratégico de Ventas</p>
-                    <p class="caso-desc">Convierte obstáculos en ventas con el "Trámite Simultáneo", envía ubicación, reseñas proactivas y notifica al equipo en Telegram al instante.</p>
-                    <div class="caso-challenge">
-                        <span class="caso-label">Desafío</span>
-                        <p>Reducir pérdida de leads sin pasaporte y eliminar el caos de mensajes en oficina.</p>
-                    </div>
-                    <ul class="caso-stack" aria-label="Stack tecnológico">
-                        <li>n8n</li>
-                        <li>WABA</li>
-                        <li>GPT-5 Mini</li>
-                        <li>Google Maps API</li>
-                        <li>Telegram Bot</li>
-                    </ul>
-                </article>
-
-                <!-- Caso 6: Passion Café -->
-                <article class="caso-card">
-                    <div class="caso-header">
-                        <div class="caso-avatar" aria-hidden="true">☕</div>
-                        <div class="caso-meta">
-                            <span class="caso-tag">Café de Especialidad</span>
-                            <h3 class="caso-nombre">Passion Café</h3>
-                            <p class="caso-agente">Agente: <strong>Sol</strong></p>
-                        </div>
-                    </div>
-                    <p class="caso-titulo">Hospitalidad Digital en Cada Mensaje</p>
-                    <p class="caso-desc">Toma de pedidos rápida en horas pico, registro automático en hojas de cálculo, menú completo y ubicación enviados de forma instantánea.</p>
-                    <div class="caso-challenge">
-                        <span class="caso-label">Desafío</span>
-                        <p>Automatizar pedidos manteniendo el tono acogedor y cálido de la marca.</p>
-                    </div>
-                    <ul class="caso-stack" aria-label="Stack tecnológico">
-                        <li>n8n</li>
-                        <li>WABA</li>
-                        <li>GPT</li>
-                        <li>Gemini 3.0</li>
-                        <li>Google Sheets</li>
-                    </ul>
-                </article>
-
-            </div><!-- .casos-grid -->
-        </div>
-    </section>
-
-    <!-- CTA Section -->
     <section id="contacto" class="cta-section">
         <div class="container">
             <div class="cta-content">
-                <h2>¿Listo para Transformar tu Negocio con Automatización?</h2>
-                <p>Comienza tu prueba gratuita de 3 días y descubre el poder de la automatización WhatsApp Business con n8n</p>
+                <h2>¿Qué quieres automatizar?</h2>
+                <p>Cuéntanos cómo atiendes hoy a tus clientes. Pide una demo por WhatsApp y conoce la prueba gratuita de 3 días.</p>
                 <div class="cta-buttons">
-                    <a href="https://wa.me/5217711258884?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20FMX%20AI%20Flows%20y%20la%20automatizaci%C3%B3n%20de%20WhatsApp%20Business" class="btn btn-primary btn-large" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp a FMX AI Flows">
-                        <span class="btn-icon" aria-hidden="true">💬</span>
-                        Contactar por WhatsApp
+                    <a href="https://wa.me/5217711258884?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20FMX%20AI%20Flows%20y%20la%20automatizaci%C3%B3n%20de%20WhatsApp%20Business" class="btn btn-primary btn-large" target="_blank" rel="noopener noreferrer" aria-label="Pedir demo por WhatsApp a FMX AI Flows">
+
+                        Pedir demo por WhatsApp
                     </a>
                     <a href="mailto:fmxaiflows@gmail.com" class="btn btn-secondary btn-large" aria-label="Enviar email a FMX AI Flows">
-                        <span class="btn-icon" aria-hidden="true">📧</span>
+
                         Enviar Email
                     </a>
                 </div>
@@ -1130,5 +970,8 @@
     </a>
 
     <script src="script.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+    <script type="module" src="hero-evolution.js?v=r1-final"></script>
 </body>
 </html>
