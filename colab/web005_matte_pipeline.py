@@ -92,6 +92,13 @@ def configure_stdio() -> None:
             pass
 
 
+def ensure_sam2_path() -> None:
+    """Ensure editable /content/sam2 repo is importable before importing sam2."""
+    sam2_root = "/content/sam2"
+    if sam2_root not in sys.path:
+        sys.path.insert(0, sam2_root)
+
+
 def log(msg: str) -> None:
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
@@ -599,6 +606,7 @@ def run_preflight(args: argparse.Namespace) -> dict[str, Any]:
     except Exception as exc:
         rep["torch_error"] = f"{type(exc).__name__}: {exc}"
 
+    ensure_sam2_path()
     try:
         from sam2.build_sam import build_sam2_video_predictor  # noqa: F401
         rep["sam2_import_ok"] = True
@@ -656,6 +664,7 @@ def main() -> None:
     if args.preflight_only:
         return
 
+    ensure_sam2_path()
     import torch
     from sam2.build_sam import build_sam2_video_predictor
 

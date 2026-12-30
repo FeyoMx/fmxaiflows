@@ -68,21 +68,13 @@
     <!-- Preload Critical Resources -->
     <link rel="preload" href="styles.css" as="style">
     <link rel="preload" href="script.js" as="script">
+    <link rel="preload" href="assets/cinema/poster-desktop-16x9.webp" as="image" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+    <link rel="preload" href="assets/cinema/poster-mobile-9x16.webp" as="image" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="hero-evolution.css?v=r1-final">
+    <link rel="stylesheet" href="hero-evolution.css?v=web005">
     <link rel="stylesheet" href="experience.css">
-
-    <!-- Import Map for Three.js + Addons (GLTFLoader / DRACOLoader) -->
-    <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-    </script>
 
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PS4S0P5L5M"></script>
@@ -379,78 +371,16 @@
             <div class="hero-evo-grid" aria-hidden="true"></div>
             <div class="hero-evo-grain" aria-hidden="true"></div>
 
-            <!-- 3D WebGL Stage + Lightweight SVG Fallback (Maxi Original) -->
-            <div class="hero-evo-stage">
-                <canvas class="hero-evo-canvas" aria-label="Maxi 3D evolucionando de asistente en WhatsApp a núcleo de IA y sistemas conectados"></canvas>
-
-                <div class="hero-evo-fallback" aria-hidden="true">
-                    <div class="hero-evo-fallback-visual">
-                        <div class="hero-evo-fallback-media">
-                            <video class="hero-evo-fallback-video" autoplay muted loop playsinline preload="metadata" poster="assets/3d/maxi-poster.webp">
-                                <source src="assets/3d/maxi-turntable.webm" type="video/webm">
-                            </video>
-                            <picture class="hero-evo-fallback-poster">
-                                <source srcset="assets/3d/maxi-poster.avif" type="image/avif">
-                                <img class="hero-evo-fallback-img" src="assets/3d/maxi-poster.webp" alt="Maxi — Mascota oficial de FMX AI Flows" width="480" height="480" loading="eager">
-                            </picture>
-                        </div>
-                        <svg class="hero-evo-fallback-svg" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <radialGradient id="fmxGlow" cx="50%" cy="48%" r="48%">
-                                    <stop offset="0%" stop-color="#00D9FF" stop-opacity="0.34"/>
-                                    <stop offset="52%" stop-color="#6B2DB8" stop-opacity="0.28"/>
-                                    <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
-                                </radialGradient>
-                                <linearGradient id="fmxShell" x1="120" y1="70" x2="300" y2="330" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#FFFFFF"/>
-                                    <stop offset="62%" stop-color="#DCE8FF"/>
-                                    <stop offset="100%" stop-color="#A78BFA"/>
-                                </linearGradient>
-                                <linearGradient id="fmxPurple" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stop-color="#7C3AED"/>
-                                    <stop offset="100%" stop-color="#3B0764"/>
-                                </linearGradient>
-                                <linearGradient id="fmxCore" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stop-color="#00D9FF"/>
-                                    <stop offset="100%" stop-color="#9333EA"/>
-                                </linearGradient>
-                            </defs>
-                            <!-- Constellation & Orbital Rings -->
-                            <circle cx="210" cy="210" r="185" fill="url(#fmxGlow)"/>
-                            <path d="M210 250 C140 215, 92 170, 62 126" stroke="#25D366" stroke-width="2" stroke-opacity="0.65" stroke-dasharray="5 5"/>
-                            <path d="M210 250 C280 210, 326 168, 356 122" stroke="#00D9FF" stroke-width="2" stroke-opacity="0.65" stroke-dasharray="5 5"/>
-                            <path d="M210 250 C295 258, 336 278, 366 300" stroke="#8B5CF6" stroke-width="2" stroke-opacity="0.65" stroke-dasharray="5 5"/>
-                            <circle cx="62" cy="126" r="11" fill="#0B132B" stroke="#25D366" stroke-width="2.5"/>
-                            <circle cx="356" cy="122" r="11" fill="#0B132B" stroke="#00D9FF" stroke-width="2.5"/>
-                            <circle cx="366" cy="300" r="10" fill="#0B132B" stroke="#8B5CF6" stroke-width="2.5"/>
-                            <!-- Headphones -->
-                            <rect x="98" y="138" width="26" height="62" rx="13" fill="url(#fmxPurple)"/>
-                            <rect x="296" y="138" width="26" height="62" rx="13" fill="url(#fmxPurple)"/>
-                            <ellipse cx="101" cy="169" rx="5" ry="20" stroke="#00D9FF" stroke-width="2.5"/>
-                            <ellipse cx="319" cy="169" rx="5" ry="20" stroke="#00D9FF" stroke-width="2.5"/>
-                            <!-- Maxi Helmet -->
-                            <ellipse cx="210" cy="166" rx="92" ry="78" fill="url(#fmxShell)"/>
-                            <rect x="190" y="84" width="40" height="22" rx="7" fill="url(#fmxPurple)"/>
-                            <rect x="200" y="90" width="20" height="10" rx="3" stroke="#00D9FF" stroke-width="2"/>
-                            <!-- Obsidian Visor -->
-                            <rect x="138" y="130" width="144" height="82" rx="32" fill="#040814" stroke="#6B2DB8" stroke-width="3"/>
-                            <!-- Canonical Happy LED Cyan Eyes -->
-                            <path d="M164 176 Q182 149 200 176" stroke="#00E5FF" stroke-width="8" stroke-linecap="round"/>
-                            <path d="M220 176 Q238 149 256 176" stroke="#00E5FF" stroke-width="8" stroke-linecap="round"/>
-                            <!-- Torso + Arms -->
-                            <rect x="150" y="246" width="120" height="86" rx="38" fill="url(#fmxShell)"/>
-                            <rect x="116" y="256" width="32" height="58" rx="16" transform="rotate(16 116 256)" fill="url(#fmxShell)"/>
-                            <rect x="272" y="248" width="32" height="58" rx="16" transform="rotate(-18 272 248)" fill="url(#fmxShell)"/>
-                            <!-- Holographic FMX Core -->
-                            <polygon points="210,264 234,278 234,304 210,318 186,304 186,278" fill="url(#fmxCore)" fill-opacity="0.88" stroke="#00E5FF" stroke-width="2"/>
-                            <!-- Boots -->
-                            <ellipse cx="178" cy="346" rx="28" ry="18" fill="url(#fmxShell)"/>
-                            <ellipse cx="242" cy="346" rx="28" ry="18" fill="url(#fmxShell)"/>
-                            <rect x="154" y="352" width="48" height="8" rx="4" fill="url(#fmxPurple)"/>
-                            <rect x="218" y="352" width="48" height="8" rx="4" fill="url(#fmxPurple)"/>
-                        </svg>
-                        <span class="hero-evo-fallback-badge">Maxi · FMX Evolution</span>
-                    </div>
+            <!-- Seamless Pre-Rendered Scroll Cinema Stage (WEB-005-MATTE, SAM 2.1) -->
+            <div class="hero-evo-stage hero-cinema-stage">
+                <div class="hero-cinema-media">
+                    <picture class="hero-cinema-poster">
+                        <source media="(max-width: 768px)" srcset="assets/cinema/poster-mobile-9x16.webp" type="image/webp">
+                        <source media="(max-width: 768px)" srcset="assets/cinema/poster-mobile-9x16.jpg" type="image/jpeg">
+                        <source srcset="assets/cinema/poster-desktop-16x9.webp" type="image/webp">
+                        <img class="hero-cinema-poster-img" src="assets/cinema/poster-desktop-16x9.jpg" alt="Maxi evolucionando a Max Mazinger — FMX AI Flows" width="1280" height="720" loading="eager" fetchpriority="high">
+                    </picture>
+                    <video class="hero-cinema-video" muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Secuencia cinematográfica de Maxi evolucionando a Max Mazinger"></video>
                 </div>
             </div>
 
@@ -970,8 +900,6 @@
     </a>
 
     <script src="script.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
-    <script type="module" src="hero-evolution.js?v=r1-final"></script>
+    <script type="module" src="hero-evolution.js?v=web005"></script>
 </body>
 </html>

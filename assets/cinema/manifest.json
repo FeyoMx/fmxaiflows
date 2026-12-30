@@ -1,0 +1,152 @@
+{
+  "version": "web-005-matte-sam2.1",
+  "noHunyuan": true,
+  "segmentationModel": "Meta SAM 2.1 (sam2.1_hiera_large.pt)",
+  "segmentationLicense": "Apache-2.0",
+  "gpuName": "NVIDIA L4",
+  "fps": 24,
+  "totalFrames": 226,
+  "durationSeconds": 9.417,
+  "gop": 6,
+  "bFrames": 0,
+  "hasAudio": false,
+  "act3CropBottom": 0.708,
+  "sam2Stats": {
+    "shot1a": {
+      "reused": false,
+      "frames": 24,
+      "seconds": 7.14,
+      "coverage_start_mid_end": [
+        0.468,
+        0.429,
+        0.4
+      ]
+    },
+    "shot1b_act2": {
+      "reused": false,
+      "frames": 128,
+      "seconds": 30.69,
+      "coverage_start_mid_end": [
+        0.294,
+        0.502,
+        0.403
+      ]
+    },
+    "shot3": {
+      "reused": false,
+      "frames": 79,
+      "seconds": 16.45,
+      "coverage_start_mid_end": [
+        0.438,
+        0.53,
+        0.496
+      ]
+    }
+  },
+  "sourceReel": {
+    "path": "/content/web005_inputs/FMX-Navidad-2026-Evolucion.mp4",
+    "bytes": 33626105,
+    "duration": 37.2,
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264",
+    "r_frame_rate": "30/1",
+    "nb_frames": 1104,
+    "has_audio": true,
+    "sha256": "2B21214CF511D64A5BC2E7B8966BD725D395B4DA5AF98C52149502D0A51EB0F5"
+  },
+  "outputs": {
+    "fmx-evolution-desktop-16x9.mp4": {
+      "bytes": 4228944,
+      "sha256": "EB43461EF900B727A05DD5031866CC29062B60F830CF49E2B43637F47BD9AFD3",
+      "probe": {
+        "path": "/content/web005_matte_out/fmx-evolution-desktop-16x9.mp4",
+        "bytes": 4228944,
+        "duration": 9.417,
+        "width": 1280,
+        "height": 720,
+        "codec": "h264",
+        "r_frame_rate": "24/1",
+        "nb_frames": 226,
+        "has_audio": false
+      }
+    },
+    "fmx-evolution-mobile-9x16.mp4": {
+      "bytes": 6134219,
+      "sha256": "DAC8D41CFD0C38E8C8A5C117067AF6587046EB2974F3513210A59D0A6C48D1F1",
+      "probe": {
+        "path": "/content/web005_matte_out/fmx-evolution-mobile-9x16.mp4",
+        "bytes": 6134219,
+        "duration": 9.417,
+        "width": 720,
+        "height": 1280,
+        "codec": "h264",
+        "r_frame_rate": "24/1",
+        "nb_frames": 226,
+        "has_audio": false
+      }
+    },
+    "fmx-evolution-desktop-16x9.webm": {
+      "bytes": 3786538,
+      "sha256": "A11411A69D16CF1095400998B9EB35E80036B18CF55784FDC7381F025B44D517",
+      "probe": {
+        "path": "/content/web005_matte_out/fmx-evolution-desktop-16x9.webm",
+        "bytes": 3786538,
+        "duration": 9.417,
+        "width": 1280,
+        "height": 720,
+        "codec": "vp9",
+        "r_frame_rate": "24/1",
+        "nb_frames": 0,
+        "has_audio": false
+      }
+    },
+    "fmx-evolution-mobile-9x16.webm": {
+      "bytes": 5875159,
+      "sha256": "2B126C5EF3E522A0E677B4E8D4DF525657AC7A33FA6C03DA744DDAD895A04A3F",
+      "probe": {
+        "path": "/content/web005_matte_out/fmx-evolution-mobile-9x16.webm",
+        "bytes": 5875159,
+        "duration": 9.417,
+        "width": 720,
+        "height": 1280,
+        "codec": "vp9",
+        "r_frame_rate": "24/1",
+        "nb_frames": 0,
+        "has_audio": false
+      }
+    },
+    "poster-desktop-16x9.webp": {
+      "bytes": 37442,
+      "sha256": "BB54E2A0DE30DAC3E355E491833B5D95A0269DB8AF220C210EAD3AB6E73EA199"
+    },
+    "poster-desktop-16x9.jpg": {
+      "bytes": 71652,
+      "sha256": "AC994CDDCE933FD1C868DFFD01B1BAE6556E929B4BD291FE75D6B6CF1AE05D68"
+    },
+    "final-desktop-16x9.webp": {
+      "bytes": 54994,
+      "sha256": "4C9B00592DB3754A0F040362049E9777748439CD68C57E18EA1ACE09810DE7E6"
+    },
+    "poster-mobile-9x16.webp": {
+      "bytes": 75426,
+      "sha256": "D288CF8948CF87A5CCE190500F4CE5BBB8DAE2F4AEDE3855CC6C842B8928E280"
+    },
+    "poster-mobile-9x16.jpg": {
+      "bytes": 127312,
+      "sha256": "317E0876D191993BE5F4F2526C1165338A7A5DD024344FD2393A0A5B76A9E876"
+    },
+    "final-mobile-9x16.webp": {
+      "bytes": 93152,
+      "sha256": "C110EE869F677E5B8838B6D9E6E180EBE898C22D8C834D3C4DB84BE047193DFA"
+    },
+    "web005-matte-keyframes-review.png": {
+      "bytes": 2129352,
+      "sha256": "1DEFD0FB1FF82EEDF3726C122B07840773E9EA01904377D470356F3524DB2416"
+    },
+    "web005-matte-alpha-audit.png": {
+      "bytes": 395969,
+      "sha256": "149A220E31B8BB58E3493F9A5366F08FDA560A1F3351D0A0526FCE3DAE0D1A3B"
+    }
+  }
+}
