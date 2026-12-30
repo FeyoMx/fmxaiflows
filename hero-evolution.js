@@ -85,12 +85,12 @@ function initCinemaHero() {
     const saveData = !!(conn && (conn.saveData || conn.effectiveType === 'slow-2g'));
     const isMobile = () => !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
 
-    const staticMode = forceFallback || saveData;
+    let isStaticFallback = forceFallback || saveData;
     const variant = isMobile() ? 'mobile' : 'desktop';
     const assets = MEDIA_MAP[variant];
 
     const state = {
-        mode: staticMode ? 'poster-fallback' : (reducedMotion ? 'cinema-scroll-reduced' : 'cinema-scroll'),
+        mode: isStaticFallback ? 'poster-fallback' : (reducedMotion ? 'cinema-scroll-reduced' : 'cinema-scroll'),
         variant,
         src: '',
         progress: 0,
@@ -104,20 +104,27 @@ function initCinemaHero() {
     };
 
     const setPosterForStage = (stageId) => {
-        if (!staticMode) return;
-        const nextUrl = stageId === 3 ? assets.finalWebp : assets.posterWebp;
+        if (!isStaticFallback) return;
+        const isFinal = stageId === 3;
+        const nextWebp = isFinal ? assets.finalWebp : assets.posterWebp;
+        const nextImgFallback = isFinal ? assets.finalWebp : assets.posterJpg;
         if (posterPicture) {
             const sources = posterPicture.querySelectorAll('source');
             sources.forEach((s) => {
+                const media = s.getAttribute('media') || '';
+                const isMobileSource = media.includes('max-width: 768px');
+                const targetAssets = isMobileSource ? MEDIA_MAP.mobile : MEDIA_MAP.desktop;
                 if (s.getAttribute('type') === 'image/webp') {
-                    s.setAttribute('srcset', nextUrl);
-                } else {
-                    s.setAttribute('srcset', stageId === 3 ? nextUrl : assets.posterJpg);
+                    s.setAttribute('srcset', isFinal ? targetAssets.finalWebp : targetAssets.posterWebp);
+                } else if (s.getAttribute('type') === 'image/jpeg') {
+                    // Keep valid JPEG MIME type on JPEG sources
+                    s.setAttribute('srcset', targetAssets.posterJpg);
                 }
             });
         }
-        if (posterImg.getAttribute('src') !== nextUrl) {
-            posterImg.setAttribute('src', nextUrl);
+        const targetSrc = isFinal ? nextWebp : nextImgFallback;
+        if (posterImg.getAttribute('src') !== targetSrc) {
+            posterImg.setAttribute('src', targetSrc);
         }
     };
 
@@ -134,7 +141,7 @@ function initCinemaHero() {
             readyState: video.readyState,
             seeking: video.seeking,
             reducedMotion,
-            staticMode,
+            staticMode: isStaticFallback,
             scrollY: Math.round(window.scrollY),
         };
     };
@@ -230,7 +237,7 @@ function initCinemaHero() {
     };
 
     const onScrollOrResize = () => {
-        if (staticMode) return;
+        if (isStaticFallback) return;
         state.targetProgress = computeScrollProgress();
         scheduleTick();
     };
@@ -244,7 +251,7 @@ function initCinemaHero() {
 
             const targetP = stageId === 1 ? 0 : act.progress;
 
-            if (staticMode) {
+            if (isStaticFallback) {
                 state.targetProgress = targetP;
                 state.progress = targetP;
                 updateUI(targetP);
@@ -266,7 +273,7 @@ function initCinemaHero() {
     section.dataset.variant = state.variant;
 
     // Initial static / data-saver fallback path: zero video bytes fetched
-    if (staticMode) {
+    if (isStaticFallback) {
         section.classList.add('is-static-fallback');
         if (forceFallback) section.classList.add('is-fallback-forced');
         state.progress = 0.04;
@@ -318,8 +325,13 @@ function initCinemaHero() {
             state.triedMp4Fallback = true;
             loadSource(assets.mp4);
         } else {
+            // Double media failure (WebM + MP4): safely activate static poster fallback
+            isStaticFallback = true;
             state.mode = 'poster-fallback-error';
             section.dataset.renderMode = state.mode;
+            section.classList.remove('is-video-ready');
+            section.classList.add('is-static-fallback');
+            setPosterForStage(state.stage);
             publishDebug();
         }
     });

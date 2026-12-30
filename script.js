@@ -414,6 +414,7 @@ function initAnalyticsTracking() {
             trackEvent('contact_whatsapp', {
                 event_category: 'Conversión',
                 event_label: 'Click WhatsApp',
+                cta_location: this.dataset.ctaLocation || 'unspecified',
                 value: this.href
             });
 
@@ -433,6 +434,7 @@ function initAnalyticsTracking() {
             trackEvent('contact_email', {
                 event_category: 'Conversión',
                 event_label: 'Click Email',
+                cta_location: this.dataset.ctaLocation || 'unspecified',
                 value: this.href
             });
 
@@ -453,6 +455,7 @@ function initAnalyticsTracking() {
             trackEvent('cta_click', {
                 event_category: 'Engagement',
                 event_label: buttonText,
+                cta_location: this.dataset.ctaLocation || 'unspecified',
                 value: this.href || 'button'
             });
         });
