@@ -85,12 +85,12 @@ function initCinemaHero() {
     const saveData = !!(conn && (conn.saveData || conn.effectiveType === 'slow-2g'));
     const isMobile = () => !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
 
-    const staticMode = reducedMotion || forceFallback || saveData;
+    const staticMode = forceFallback || saveData;
     const variant = isMobile() ? 'mobile' : 'desktop';
     const assets = MEDIA_MAP[variant];
 
     const state = {
-        mode: staticMode ? 'poster-reduced-motion' : 'cinema-scroll',
+        mode: staticMode ? 'poster-fallback' : (reducedMotion ? 'cinema-scroll-reduced' : 'cinema-scroll'),
         variant,
         src: '',
         progress: 0,
@@ -135,6 +135,7 @@ function initCinemaHero() {
             seeking: video.seeking,
             reducedMotion,
             staticMode,
+            scrollY: Math.round(window.scrollY),
         };
     };
 
@@ -202,7 +203,10 @@ function initCinemaHero() {
     const tick = () => {
         state.rafId = 0;
         const diff = state.targetProgress - state.progress;
-        if (Math.abs(diff) > 0.0004) {
+        if (reducedMotion) {
+            // 1:1 user-driven scrub without inertia/drift under reduced motion
+            state.progress = state.targetProgress;
+        } else if (Math.abs(diff) > 0.0004) {
             state.progress += diff * 0.18;
         } else {
             state.progress = state.targetProgress;
@@ -214,7 +218,7 @@ function initCinemaHero() {
         }
         publishDebug();
 
-        if (Math.abs(state.targetProgress - state.progress) > 0.0004) {
+        if (!reducedMotion && Math.abs(state.targetProgress - state.progress) > 0.0004) {
             state.rafId = window.requestAnimationFrame(tick);
         }
     };
@@ -238,10 +242,12 @@ function initCinemaHero() {
             const act = ACTS[stageId - 1];
             if (!act) return;
 
+            const targetP = stageId === 1 ? 0 : act.progress;
+
             if (staticMode) {
-                state.targetProgress = act.progress;
-                state.progress = act.progress;
-                updateUI(act.progress);
+                state.targetProgress = targetP;
+                state.progress = targetP;
+                updateUI(targetP);
                 publishDebug();
                 return;
             }
@@ -250,8 +256,8 @@ function initCinemaHero() {
             const sectionTop = window.scrollY + rect.top;
             const scrollable = Math.max(0, rect.height - window.innerHeight);
             window.scrollTo({
-                top: sectionTop + act.progress * scrollable,
-                behavior: 'smooth',
+                top: sectionTop + targetP * scrollable,
+                behavior: reducedMotion ? 'auto' : 'smooth',
             });
         });
     });
@@ -259,8 +265,9 @@ function initCinemaHero() {
     section.dataset.renderMode = state.mode;
     section.dataset.variant = state.variant;
 
-    // Initial static / reduced-motion path: zero video bytes fetched
+    // Initial static / data-saver fallback path: zero video bytes fetched
     if (staticMode) {
+        section.classList.add('is-static-fallback');
         if (forceFallback) section.classList.add('is-fallback-forced');
         state.progress = 0.04;
         state.targetProgress = 0.04;
